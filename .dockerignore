@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.env
+*.log
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+audio/
+recordings/
+transcripts/
