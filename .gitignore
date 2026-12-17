@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+*.log
+# Never commit recordings or transcripts
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+audio/
+recordings/
+transcripts/
