@@ -1,0 +1,62 @@
+{
+  "method": "Out-of-fold predictions on deduplicated vector/label pairs using StratifiedGroupKFold(n_splits=5), grouped by exact symptom vector.",
+  "rows_before_deduplication": 4920,
+  "rows_evaluated": 304,
+  "unique_symptom_vectors": 304,
+  "conditions": 41,
+  "symptom_features": 131,
+  "n_splits": 5,
+  "selected_model": "logistic_regression",
+  "selection_rule": "Highest macro-F1, then top-3 accuracy, then lowest log loss.",
+  "models": {
+    "decision_tree": {
+      "accuracy": 0.5625,
+      "macro_f1": 0.49575693272938665,
+      "top_3_accuracy": 0.6875,
+      "log_loss": 10.868319160093996,
+      "multiclass_brier": 0.5598325442117293
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "top_3_accuracy": 1.0,
+      "log_loss": 0.4301879247919298,
+      "multiclass_brier": 0.15160130844804245
+    },
+    "extra_trees": {
+      "accuracy": 0.9243421052631579,
+      "macro_f1": 0.8975428151936495,
+      "top_3_accuracy": 0.9868421052631579,
+      "log_loss": 0.6049271938823158,
+      "multiclass_brier": 0.23375596845147678
+    },
+    "logistic_regression": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "top_3_accuracy": 1.0,
+      "log_loss": 0.2995089719329586,
+      "multiclass_brier": 0.08132648007181717
+    },
+    "bernoulli_nb": {
+      "accuracy": 0.9736842105263158,
+      "macro_f1": 0.9663939957698925,
+      "top_3_accuracy": 1.0,
+      "log_loss": 0.08226269532471864,
+      "multiclass_brier": 0.04014740579793229
+    },
+    "complement_nb": {
+      "accuracy": 0.9736842105263158,
+      "macro_f1": 0.95987345987346,
+      "top_3_accuracy": 0.993421052631579,
+      "log_loss": 1.0794626821346192,
+      "multiclass_brier": 0.3692623243240311
+    }
+  },
+  "near_duplicate_analysis": {
+    "nearest_neighbour_hamming_distance_min": 1,
+    "nearest_neighbour_hamming_distance_max": 1,
+    "nearest_neighbour_same_condition_fraction": 1.0,
+    "note": "Every unique vector has a same-condition neighbour differing by one symptom; connected components at Hamming distance <= 1 are exactly the 41 conditions. Grouped CV therefore measures recognition of synthetic prototype variants, not performance on independent patients."
+  },
+  "testing_csv_note": "Testing.csv is not used as an independent test set because its symptom vectors overlap the training table."
+}

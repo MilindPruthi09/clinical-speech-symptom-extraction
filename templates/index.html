@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Speech Symptom Extraction — Research Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">Healthcare AI research prototype</p>
+      <h1>Clinical Speech Symptom Extraction</h1>
+      <p>Describe symptoms in plain language. The app transparently extracts recognised symptoms, excludes negated mentions, and ranks conditions from a small public symptom dataset.</p>
+    </header>
+
+    <section class="alert" role="note" aria-label="Medical disclaimer">
+      <strong>Important:</strong> {{ disclaimer }}
+    </section>
+
+    <section class="card" aria-labelledby="text-heading">
+      <h2 id="text-heading">Describe symptoms</h2>
+      <label for="symptom-text">Symptoms</label>
+      <textarea id="symptom-text" rows="5" placeholder="Example: I have itching and a skin rash, but no fever."></textarea>
+      <div class="actions">
+        <button id="predict-button" type="button">Extract symptoms and rank conditions</button>
+        <button id="example-button" type="button" class="secondary">Use example</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="audio-heading">
+      <h2 id="audio-heading">Optional voice input</h2>
+      <p>Recording is optional. If you use it, audio is sent to Google's speech service for transcription and processed by this app only in a temporary file. It is not stored in a database. Typing works without sending audio anywhere.</p>
+      <div class="actions">
+        <button id="record-button" type="button" class="secondary">Start recording</button>
+        <button id="stop-button" type="button" class="secondary" disabled>Stop and transcribe</button>
+      </div>
+      <label for="audio-file">Or upload an audio file</label>
+      <input id="audio-file" type="file" accept="audio/*">
+      <button id="upload-button" type="button" class="secondary">Transcribe uploaded audio</button>
+    </section>
+
+    <section id="results" class="card hidden" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading">Prototype output</h2>
+      <h3>Recognised symptoms</h3>
+      <ul id="recognised-list"></ul>
+      <h3>Negated symptoms excluded</h3>
+      <ul id="negated-list"></ul>
+      <h3>Top-ranked conditions</h3>
+      <ol id="prediction-list"></ol>
+      <p class="muted">Scores are model rankings only, not clinical probabilities or risk estimates.</p>
+    </section>
+
+    <footer>
+      <p>Model: {{ model_name }} · Dataset: {{ summary.rows }} rows, {{ summary.unique_symptom_vectors }} unique symptom vectors, {{ summary.conditions }} conditions.</p>
+      <p>Built as a research/education prototype by Milind Pruthi and Chinmaya Purohit.</p>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
